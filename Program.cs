@@ -7,23 +7,45 @@ class Program
     // Напишите сортировку сами (например, пузырьком), меняя местами элементы массива.
     static void SortByName(Student[] students)
     {
-        // TODO: напишите решение здесь
+        for (int end = students.Length - 1; end > 0; end--)
+        {
+            for (int i = 0; i < end; i++)
+            {
+                if (string.Compare(students[i + 1].Name, students[i].Name) < 0)
+                    (students[i], students[i + 1]) = (students[i + 1], students[i]);
+            }
+        }
     }
 
     // Перенесите сюда свой метод FindHigh из Задания 8:
     // новый массив из студентов, у которых есть оценки и средний балл >= minAverage.
     static Student[] FindHigh(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return new Student[0];
+        int count = 0;
+        foreach (Student student in group)
+        {
+            if (student.HasScores && student.Average >= minAverage)
+                count++;
+        }
+
+        Student[] result = new Student[count];
+        int index = 0;
+        foreach (Student student in group)
+        {
+            if (student.HasScores && student.Average >= minAverage)
+                result[index++] = student;
+        }
+
+        return result;
     }
 
     // Верните студентов с высоким баллом, отсортированных по имени.
     // Используйте FindHigh и SortByName. Исходный массив group менять нельзя.
     static Student[] HighSortedByName(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return new Student[0];
+        Student[] result = FindHigh(group, minAverage);
+        SortByName(result);
+        return result;
     }
 
     static void Main()
